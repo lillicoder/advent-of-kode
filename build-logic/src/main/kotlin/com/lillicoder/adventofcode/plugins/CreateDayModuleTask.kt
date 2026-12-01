@@ -96,7 +96,7 @@ internal abstract class CreateDayModuleTask : DefaultTask() {
             }
             settingsScript.appendText(
                 """
-                include(":$resolvedYear/day$resolvedDay")
+                include(":$resolvedYear:day$resolvedDay")
                 
                 """.trimIndent(),
             )
