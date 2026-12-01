@@ -120,14 +120,13 @@ internal abstract class CreateDayModuleTask : DefaultTask() {
         resolve(
             "build.gradle.kts",
         ).writeText(
-            """                    
-            dependencies {
-                implementation(libs.kotlin.stdlib)
-                testImplementation(libs.kotlin.test)
+            """
+            plugins {
+                id("day-conventions")
             }
-            
-            tasks.test {
-                useJUnitPlatform()
+
+            dependencies {
+                implementation(libs.advent.of.code.kotlin.io)
             }
             
             """.trimIndent(),
