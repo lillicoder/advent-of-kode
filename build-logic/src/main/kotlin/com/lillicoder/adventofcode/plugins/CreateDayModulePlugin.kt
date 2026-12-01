@@ -33,6 +33,7 @@ class CreateDayModulePlugin : Plugin<Project> {
             group = "advent-of-code"
             day.set(extension.day)
             year.set(extension.year)
+            directory.set(extension.directory)
         }
     }
 }

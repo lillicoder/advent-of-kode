@@ -20,6 +20,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.TaskAction
+import java.io.File
 import java.nio.file.Path
 import kotlin.io.path.ExperimentalPathApi
 import kotlin.io.path.appendText
@@ -46,6 +47,9 @@ internal abstract class CreateDayModuleTask : DefaultTask() {
     @get:Input
     abstract val year: Property<String>
 
+    @get:Input
+    abstract val directory: Property<File>
+
     /**
      * Creates a new day module for an Advent of Code puzzle. If the specified day already exists,
      * creation will be skipped.
@@ -57,12 +61,13 @@ internal abstract class CreateDayModuleTask : DefaultTask() {
         val resolvedYear = year.get()
 
         if (resolvedDay.isEmpty() || resolvedYear.isEmpty()) {
-            project.logger.lifecycle("Invalid day or year given, aborting. [day=$resolvedDay, year=$resolvedYear]")
+            logger.lifecycle("Invalid day or year given, aborting. [day=$resolvedDay, year=$resolvedYear]")
         }
 
-        val module = project.projectDir.toPath().resolve("$resolvedYear/day$resolvedDay")
+        val path = directory.get().toPath()
+        val module = path.resolve("$resolvedYear/day$resolvedDay")
         if (module.exists()) {
-            project.logger.lifecycle("Module already exists, aborting. [path=$module]")
+            logger.lifecycle("Module already exists, aborting. [path=$module]")
             return
         }
 
@@ -81,7 +86,7 @@ internal abstract class CreateDayModuleTask : DefaultTask() {
 
             // Update settings.gradle.kts with new module
             val settingsScript =
-                project.projectDir.toPath().resolve(
+                path.resolve(
                     "settings.gradle.kts",
                 )
             if (!settingsScript.exists()) {
@@ -96,14 +101,14 @@ internal abstract class CreateDayModuleTask : DefaultTask() {
                 """.trimIndent(),
             )
 
-            project.logger.lifecycle("Module creation complete.")
+            logger.lifecycle("Module creation complete.")
         } catch (e: Exception) {
-            project.logger.error("Module creation failed.", e)
+            logger.error("Module creation failed.", e)
 
             try {
                 module.deleteRecursively()
             } catch (e: Exception) {
-                project.logger.error("Failed to clean orphaned module.", e)
+                logger.error("Failed to clean orphaned module.", e)
             }
         }
     }

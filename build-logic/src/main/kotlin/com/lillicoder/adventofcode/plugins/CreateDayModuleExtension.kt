@@ -16,6 +16,8 @@
 
 package com.lillicoder.adventofcode.plugins
 
+import java.io.File
+
 /**
  * Extension for a [CreateDayModulePlugin].
  */
@@ -29,4 +31,9 @@ open class CreateDayModuleExtension {
      * Target module year.
      */
     lateinit var year: String
+
+    /**
+     * Project working directory.
+     */
+    lateinit var directory: File
 }
