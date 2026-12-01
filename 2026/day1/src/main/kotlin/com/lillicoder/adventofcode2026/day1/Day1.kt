@@ -25,7 +25,7 @@ class Day1 {
             ).product()
 
     /**
-     * Gets a sorted [Map] of the frequency of each element in this list.
+     * Gets a sorted [List] of [Pair] of the frequency of each element in this list.
      * @return Frequencies by value.
      */
     private fun List<String>.frequency() =
