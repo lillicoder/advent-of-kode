@@ -24,7 +24,7 @@ import kotlin.test.assertEquals
  */
 internal class Day2Test {
     private val day2 = Day2()
-    
+
     @Test
     fun part1() {
         // obbvb
@@ -47,7 +47,7 @@ internal class Day2Test {
         val fourthActual = day2.part1("vvvvvv")
         assertEquals(fourthExpected, fourthActual)
     }
-    
+
     @Test
     fun part2() {
         // input: rybryb

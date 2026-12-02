@@ -30,14 +30,15 @@ class Day2 {
     fun part1(input: String): Long {
         // Distances for a given starting node and destination node are always the same, use a lookup table where:
         //     r = 0, o = 1, y = 2, g = 3, b = 4, v = 5
-        val lookup = listOf(
-            listOf(6, 1, 2, 3, 4, 5),
-            listOf(5, 6, 1, 2, 3, 4),
-            listOf(4, 5, 6, 1, 2, 3),
-            listOf(3, 4, 5, 6, 1, 2),
-            listOf(2, 3, 4, 5, 6, 1),
-            listOf(1, 2, 3, 4, 5, 6),
-        )
+        val lookup =
+            listOf(
+                listOf(6, 1, 2, 3, 4, 5),
+                listOf(5, 6, 1, 2, 3, 4),
+                listOf(4, 5, 6, 1, 2, 3),
+                listOf(3, 4, 5, 6, 1, 2),
+                listOf(2, 3, 4, 5, 6, 1),
+                listOf(1, 2, 3, 4, 5, 6),
+            )
 
         var start = 0 // Always begin with an r node
         var distance = 0L
@@ -54,9 +55,12 @@ class Day2 {
         // Sort order values for the input cascade down using the r lookup row, so we need to sort by that row:
         //     r -> 6, v -> 5, b -> 4, g -> 3, y -> 2, o -> 1
         val lookup = listOf(6, 1, 2, 3, 4, 5)
-        val sorted = input.splitNotEmpty("").sortedByDescending {
-            lookup[it.toEncodedInt()]
-        }.joinToString("")
+        val sorted =
+            input
+                .splitNotEmpty("")
+                .sortedByDescending {
+                    lookup[it.toEncodedInt()]
+                }.joinToString("")
 
         return part1(sorted) // Reuse solution from part 1, actual computation is the same
     }
