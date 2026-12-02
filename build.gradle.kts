@@ -20,6 +20,6 @@ plugins {
 
 createDayModule {
     year = "2026"
-    day = "1"
+    day = "2"
     directory = project.projectDir
 }
